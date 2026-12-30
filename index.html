@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07100f">
+  <title>PLANO 2027 | Renda Extra com IA no Telemóvel</title>
+  <style>
+    :root{--bg:#07100f;--panel:#10231d;--gold:#e0bd68;--green:#00e99a;--white:#f7faf8;--muted:#b9c9c1}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 50% 0%,#15372b 0,#07100f 48%,#050909 100%);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    button{font:inherit}
+    .wrap{width:min(100% - 32px,760px);margin:0 auto}
+    .screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px 0}
+    .panel{width:100%;background:rgba(12,28,23,.96);border:1px solid rgba(224,189,104,.28);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 70px #0008}
+    .brand{color:var(--gold);font-weight:900;letter-spacing:4px;font-size:22px;text-align:center}
+    .eyebrow{text-align:center;color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:16px 0 8px}
+    h1{font-size:clamp(28px,6vw,46px);line-height:1.08;text-align:center;margin:8px 0 14px}
+    h1 span{color:var(--gold)}
+    .lead{text-align:center;color:var(--muted);max-width:570px;margin:0 auto 26px}
+    .question{font-size:19px;font-weight:800;margin:22px 0 14px}
+    .options{display:grid;gap:11px}
+    .option{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #345348;border-radius:13px;background:#0b1914;cursor:pointer;transition:.18s}
+    .option:hover{border-color:var(--green);transform:translateY(-1px)}
+    .option input{accent-color:var(--green);width:18px;height:18px;flex:none}
+    .option:has(input:checked){border-color:var(--green);background:#103326;box-shadow:inset 0 0 0 1px var(--green)}
+    .option strong{display:block;font-size:15px}
+    .option small{display:block;color:var(--muted);margin-top:2px}
+    .cta{display:block;width:100%;border:0;border-radius:12px;padding:16px 20px;margin-top:22px;background:linear-gradient(100deg,#00c981,#00ef9c);color:#032016;font-weight:900;letter-spacing:.4px;cursor:pointer}
+    .cta:disabled{opacity:.42;cursor:not-allowed}
+    .note{text-align:center;color:#91a99d;font-size:12px;margin:14px 0 0}
+    .hidden{display:none!important}
+    header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid #254237}
+    header .brand{font-size:20px}
+    .tag{font-size:11px;color:var(--green);border:1px solid #167b58;padding:6px 10px;border-radius:30px;font-weight:800}
+    .hero{padding:42px 0 30px;text-align:center}
+    .hero h1{margin:12px auto}
+    .hero .sub{color:var(--muted);max-width:600px;margin:0 auto 22px}
+    .cover{width:min(100%,360px);aspect-ratio:3/4;margin:28px auto;border-radius:18px;border:1px solid #9c824b;background:
+      radial-gradient(circle at 50% 48%,#174b38 0,#0a211a 38%,#050b0a 75%);
+      display:flex;flex-direction:column;justify-content:space-between;padding:24px;position:relative;overflow:hidden;box-shadow:0 18px 55px #0009}
+    .cover:before,.cover:after{content:"";position:absolute;border:1px solid #c8a65355;transform:rotate(35deg);width:180%;height:1px;left:-40%;top:30%}
+    .cover:after{top:70%;transform:rotate(-35deg)}
+    .cover-top,.cover-bottom,.phone{position:relative;z-index:1}
+    .cover-top{text-align:center}
+    .cover-top b{display:block;color:var(--gold);font-size:35px;letter-spacing:1px}
+    .cover-top strong{display:block;font-size:22px;line-height:1.1;margin-top:8px}
+    .cover-top em{display:block;color:var(--green);font-style:normal;font-weight:900;font-size:19px;margin-top:5px}
+    .phone{width:112px;height:190px;border:4px solid #c5a75d;border-radius:20px;margin:auto;background:linear-gradient(145deg,#173b30,#06100d);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #00e99a55}
+    .phone span{font-size:48px;color:var(--green)}
+    .cover-bottom{text-align:center;color:var(--gold);font-size:11px;letter-spacing:1px}
+    .section{padding:26px 0}
+    h2{font-size:25px;line-height:1.15;margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tile,.chapter{background:var(--panel);border:1px solid #244438;border-radius:14px;padding:17px}
+    .tile b{display:block;margin:7px 0}
+    .tile p,.chapter p{margin:0;color:var(--muted);font-size:14px}
+    .ico{font-size:23px;color:var(--green)}
+    .chapters{display:grid;gap:10px}
+    .chapter{display:flex;gap:14px;align-items:flex-start}
+    .num{font-weight:900;color:var(--gold);font-size:22px}
+    .pricebox{border:1px solid #9b8048;background:linear-gradient(145deg,#142c22,#0a1511);border-radius:18px;padding:24px;text-align:center}
+    .pricebox h2{color:var(--gold)}
+    .whatsapp{display:inline-block;text-decoration:none;background:#00d889;color:#042016;font-weight:900;padding:15px 24px;border-radius:12px;margin-top:12px}
+    footer{text-align:center;color:#8da397;font-size:12px;padding:30px 0}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}.panel{padding:22px 17px}.hero{padding-top:28px}}
+  </style>
+</head>
+<body>
+  <!-- ETAPA 1: O visitante só vê o quiz antes de aceder à página de vendas. -->
+  <main id="quizScreen" class="screen">
+    <div class="wrap">
+      <section class="panel">
+        <div class="brand">LOUD.</div>
+        <div class="eyebrow">Uma pergunta rápida antes de continuar</div>
+        <h1>Encontre a condição de compra <span>mais adequada</span> para si.</h1>
+        <p class="lead">Quer conhecer o guia PLANO 2027? Primeiro, diga-nos qual é a sua preferência de preço. A seguir, poderá ver todos os detalhes e falar connosco pelo WhatsApp.</p>
+        <form id="quizForm">
+          <div class="question">Quanto pretende investir neste guia digital?</div>
+          <div class="options">
+            <label class="option"><input type="radio" name="budget" value="discount"><span><strong>Quero aproveitar um desconto</strong><small>Prefiro pagar menos, se houver uma condição promocional disponível.</small></span></label>
+            <label class="option"><input type="radio" name="budget" value="low"><span><strong>Quero a opção mais económica</strong><small>Procuro algo barato, idealmente até 100 MT.</small></span></label>
+            <label class="option"><input type="radio" name="budget" value="mid"><span><strong>Posso investir entre 100 e 150 MT</strong><small>Quero um preço acessível e conteúdo prático.</small></span></label>
+            <label class="option"><input type="radio" name="budget" value="value"><span><strong>Posso pagar até 200 MT</strong><small>Se o conteúdo me ajudar, valorizo a qualidade.</small></span></label>
+            <label class="option"><input type="radio" name="budget" value="ask"><span><strong>Quero saber o melhor preço disponível</strong><small>Prefiro conhecer as condições antes de decidir.</small></span></label>
+          </div>
+          <button class="cta" id="continueBtn" type="submit" disabled>VER A PÁGINA DO E-BOOK →</button>
+          <p class="note">A resposta serve para perceber a sua preferência. Não existe compra automática nem desconto garantido.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ETAPA 2: A página de vendas só é revelada depois da resposta ao quiz. -->
+  <div id="salesPage" class="hidden">
+    <div class="wrap">
+      <header><div class="brand">LOUD.</div><div class="tag">GUIA DIGITAL · EDIÇÃO 2027</div></header>
+      <section class="hero">
+        <div class="eyebrow">O seu próximo passo começa aqui</div>
+        <h1><span>PLANO 2027</span><br>RENDA EXTRA COM IA<br><span style="color:var(--green)">NO TELEMÓVEL</span></h1>
+        <p class="sub">O guia prático para aprender a usar ferramentas de Inteligência Artificial, criar serviços digitais e procurar os seus primeiros clientes — mesmo começando do zero.</p>
+        <div class="cover" role="img" aria-label="Capa ilustrativa do e-book Plano 2027">
+          <div class="cover-top"><b>PLANO 2027</b><strong>RENDA EXTRA COM IA</strong><em>NO TELEMÓVEL</em><p style="font-size:11px;color:#d4ded8">O Guia Prático Para Fazer Seus Primeiros Meticais Usando Inteligência Artificial</p></div>
+          <div class="phone"><span>↗</span></div>
+          <div class="cover-bottom">GUIA PRÁTICO · EDIÇÃO 2027</div>
+        </div>
+        <a class="whatsapp" href="#quizResult">QUERO CONHECER O GUIA</a>
+      </section>
+
+      <section class="section">
+        <h2>E se o seu telemóvel pudesse ajudar a criar uma nova fonte de renda?</h2>
+        <p class="muted">Muitas pessoas já usam o telemóvel para navegar nas redes sociais. Este guia ensina uma forma diferente de o utilizar: aprender ferramentas digitais e aplicá-las na criação de serviços que pequenos negócios podem precisar.</p>
+      </section>
+
+      <section class="section">
+        <h2>O que vai aprender</h2>
+        <div class="grid">
+          <article class="tile"><div class="ico">✦</div><b>Ferramentas de IA</b><p>Conheça ChatGPT, Gemini, Canva e CapCut e as suas utilizações práticas.</p></article>
+          <article class="tile"><div class="ico">▣</div><b>Serviços digitais</b><p>Aprenda a criar posts, vídeos curtos, materiais gráficos e PDFs.</p></article>
+          <article class="tile"><div class="ico">⌕</div><b>Como encontrar clientes</b><p>Identifique negócios locais e apresente exemplos do seu trabalho.</p></article>
+          <article class="tile"><div class="ico">↗</div><b>Como negociar</b><p>Use mensagens de WhatsApp e propostas simples para apresentar os seus serviços.</p></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>O que está dentro do e-book?</h2>
+        <div class="chapters">
+          <article class="chapter"><div class="num">01</div><div><b>O seu escritório de bolso</b><p>Ferramentas gratuitas ou com planos gratuitos e como começar a utilizá-las.</p></div></article>
+          <article class="chapter"><div class="num">02</div><div><b>4 formas de gerar renda</b><p>Pacotes de posts, vídeos curtos, design e produtos digitais.</p></div></article>
+          <article class="chapter"><div class="num">03</div><div><b>Prompts prontos</b><p>Modelos para criar legendas, roteiros, nomes e respostas comerciais.</p></div></article>
+          <article class="chapter"><div class="num">04</div><div><b>Plano de ação de 7 dias</b><p>Um roteiro inicial para montar portfólio, contactar negócios e apresentar uma oferta.</p></div></article>
+        </div>
+      </section>
+
+      <section class="section pricebox" id="quizResult">
+        <div class="eyebrow">PLANO 2027 · LOUD</div>
+        <h2>Está na hora de começar a aprender.</h2>
+        <p class="muted">Receba os detalhes do e-book, confirme o preço e esclareça as suas dúvidas directamente connosco.</p>
+        <p class="muted" id="preferenceText"></p>
+        <a class="whatsapp" id="buyBtn" href="#" target="_blank" rel="noopener">CONTINUAR PELO WHATSAPP</a>
+        <p class="note">Pagamento e entrega são combinados directamente pelo WhatsApp. Os resultados dependem da aplicação individual; não há garantia de rendimento.</p>
+      </section>
+      <footer>LOUD DIGITAL · PLANO 2027<br>Conteúdo educativo. Ferramentas e funcionalidades podem alterar os seus planos gratuitos.</footer>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('quizForm');
+    const continueBtn = document.getElementById('continueBtn');
+    const quizScreen = document.getElementById('quizScreen');
+    const salesPage = document.getElementById('salesPage');
+
+    form.addEventListener('change', () => {
+      continueBtn.disabled = !form.querySelector('input[name="budget"]:checked');
+    });
+
+    const choices = {
+      discount: 'Quero aproveitar um desconto, se houver uma promoção disponível.',
+      low: 'Procuro a opção mais económica, idealmente até 100 MT.',
+      mid: 'Posso investir entre 100 e 150 MT.',
+      value: 'Posso pagar até 200 MT se o conteúdo justificar o valor.',
+      ask: 'Quero conhecer o melhor preço disponível.'
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const selected = form.querySelector('input[name="budget"]:checked');
+      if (!selected) return;
+
+      const preference = choices[selected.value];
+      const message = 'Olá! Tenho interesse no e-book PLANO 2027: RENDA EXTRA COM IA NO TELEMÓVEL. A minha preferência de compra: ' + preference + ' Pode informar-me o preço, as condições de pagamento e como recebo o e-book?';
+      document.getElementById('preferenceText').textContent = 'A sua preferência: ' + preference;
+      document.getElementById('buyBtn').href = 'https://wa.me/258863843872?text=' + encodeURIComponent(message);
+
+      quizScreen.classList.add('hidden');
+      salesPage.classList.remove('hidden');
+      window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  </script>
+</body>
+</html>
